@@ -1,0 +1,96 @@
+# =============================================================
+# Glass Box Auto-Tuner — Eject to Production
+# Generated: {{ generated_at }}
+# Dataset: {{ dataset_name }}
+# Model: {{ model_name }} ({{ task_type }})
+# Best CV {{ primary_metric }}: {{ best_score }}
+# =============================================================
+# WARNING: Validate this model on your own domain-specific data
+# before deploying in critical applications (healthcare, finance).
+# =============================================================
+
+import pandas as pd
+import numpy as np
+import joblib
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import LabelEncoder
+{{ model_import }}
+
+# ── 1. Load your data ────────────────────────────────────────
+df = pd.read_csv("your_data.csv")  # Replace with your file path
+
+# ── 2. Preprocessing (reproduced from your Glass Box session) ─
+# Steps applied:
+{% for step in preprocessing_steps %}
+# {{ step }}
+{% endfor %}
+
+# Drop columns
+columns_to_drop = {{ dropped_columns }}
+df = df.drop(columns=[c for c in columns_to_drop if c in df.columns])
+
+# Impute missing values
+{% for col, rule in imputation_rules.items() %}
+if "{{ col }}" in df.columns:
+    df["{{ col }}"] = df["{{ col }}"].fillna({{ rule.value }})
+{% endfor %}
+
+# One-hot encode categorical columns
+{% if encoded_columns %}
+df = pd.get_dummies(df, columns={{ encoded_columns }}, drop_first=True)
+{% endif %}
+
+# ── 3. Prepare features and target ───────────────────────────
+target_col = "{{ target_col }}"
+feature_cols = {{ feature_columns }}
+
+# Keep only columns that exist after preprocessing
+feature_cols = [c for c in feature_cols if c in df.columns]
+
+X = df[feature_cols]
+y = df[target_col]
+
+# ── 4. Train/test split ───────────────────────────────────────
+{% if task_type == "classification" %}
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+{% else %}
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+{% endif %}
+
+# ── 5. Train model ────────────────────────────────────────────
+model = {{ model_class }}(
+{% for param, value in model_params.items() %}
+{% if value is string %}
+    {{ param }}="{{ value }}",
+{% else %}
+    {{ param }}={{ value }},
+{% endif %}
+{% endfor %}
+)
+model.fit(X_train, y_train)
+
+# ── 6. Evaluate ───────────────────────────────────────────────
+{% if task_type == "classification" %}
+from sklearn.metrics import accuracy_score, f1_score, classification_report
+y_pred = model.predict(X_test)
+print(f"Accuracy: {accuracy_score(y_test, y_pred):.4f}")
+print(f"F1 Score: {f1_score(y_test, y_pred, average='weighted'):.4f}")
+print(classification_report(y_test, y_pred))
+{% else %}
+from sklearn.metrics import mean_squared_error, r2_score
+import math
+y_pred = model.predict(X_test)
+print(f"RMSE: {math.sqrt(mean_squared_error(y_test, y_pred)):.4f}")
+print(f"R2 Score: {r2_score(y_test, y_pred):.4f}")
+{% endif %}
+
+# ── 7. Save model ─────────────────────────────────────────────
+joblib.dump(model, "{{ model_name }}_model.pkl")
+print("Model saved as {{ model_name }}_model.pkl")
+
+# ── 8. Make predictions ───────────────────────────────────────
+# Example: model.predict(new_data_df[feature_cols])

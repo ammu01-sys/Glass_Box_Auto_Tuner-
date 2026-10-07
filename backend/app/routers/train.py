@@ -1,0 +1,86 @@
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+from pydantic import BaseModel
+import numpy as np
+import pandas as pd
+import uuid
+import json
+
+from app.db.init_db import get_db
+from app.db.models import DatasetModel, ExperimentModel
+from app.services.model_trainer import train_all_models, select_best_model, save_model
+from app.services.preprocessing import split_data
+
+router = APIRouter()
+
+
+class TrainRequest(BaseModel):
+    dataset_id: str
+    target_col: str
+
+
+@router.post("/api/train")
+def train_models(req: TrainRequest, db: Session = Depends(get_db)):
+    dataset = db.query(DatasetModel).filter(DatasetModel.id == req.dataset_id).first()
+    if not dataset:
+        raise HTTPException(status_code=404, detail="Dataset not found")
+    if not dataset.cleaned_path:
+        raise HTTPException(status_code=400, detail="No cleaned data available")
+
+    df = pd.read_csv(dataset.cleaned_path)
+    task_type = dataset.task_type
+
+    split = split_data(df, req.target_col, task_type)
+    X_train = split["X_train"]
+    y_train = split["y_train"]
+
+    results = train_all_models(X_train, y_train, task_type)
+    best = select_best_model(results, task_type)
+
+    leaderboard = []
+    for r in sorted(results, key=lambda x: x["cv_mean"]["accuracy" if task_type == "classification" else "r2"], reverse=True):
+        rank = len(leaderboard) + 1
+        primary = "accuracy" if task_type == "classification" else "r2"
+        std_metric = f"cv_std_{primary}"
+
+        save_model(r["model_object"], req.dataset_id, r["model_name"])
+
+        experiment = ExperimentModel(
+            id=str(uuid.uuid4()),
+            session_id=dataset.session_id,
+            model_name=r["model_name"],
+            metrics_json=json.dumps(r["cv_mean"]),
+            hyperparams_json=json.dumps(r["hyperparams"]),
+            cv_mean_json=json.dumps(r["cv_mean"]),
+            cv_std_json=json.dumps(r["cv_std"]),
+            is_best=r.get("is_best", False),
+        )
+        db.add(experiment)
+
+        leaderboard.append({
+            "rank": rank,
+            "model_name": r["model_name"],
+            "cv_accuracy": r["cv_mean"].get("accuracy"),
+            "cv_f1": r["cv_mean"].get("f1_weighted"),
+            "cv_roc_auc": r["cv_mean"].get("roc_auc_ovr"),
+            "cv_rmse": r["cv_mean"].get("neg_root_mean_squared_error"),
+            "cv_r2": r["cv_mean"].get("r2"),
+            "cv_std": float(np.mean(list(r["cv_std"].values()))),
+            "train_score": r["train_score"],
+            "is_overfitting": r["is_overfitting"],
+            "is_best": r.get("is_best", False),
+        })
+
+    db.commit()
+
+    primary = "accuracy" if task_type == "classification" else "r2"
+    return {
+        "status": "ok",
+        "dataset_id": req.dataset_id,
+        "task_type": task_type,
+        "target_column": req.target_col,
+        "models_trained": len(results),
+        "leaderboard": leaderboard,
+        "best_model": best["model_name"],
+        "best_score": best["cv_mean"][primary],
+    }

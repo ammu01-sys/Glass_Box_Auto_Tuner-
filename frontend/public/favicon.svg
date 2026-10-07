@@ -1,0 +1,51 @@
+<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="topFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#38bdf8" stopOpacity="0.25" />
+      <stop offset="100%" stopColor="#1e3a8a" stopOpacity="0.1" />
+    </linearGradient>
+    <linearGradient id="leftFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#2563eb" stopOpacity="0.3" />
+      <stop offset="100%" stopColor="#0f172a" stopOpacity="0.1" />
+    </linearGradient>
+    <linearGradient id="rightFace" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#1d4ed8" stopOpacity="0.2" />
+      <stop offset="100%" stopColor="#0284c7" stopOpacity="0.1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Top Face -->
+  <polygon points="50,12 88,31 50,50 12,31" fill="url(#topFace)" stroke="#38bdf8" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Left Face -->
+  <polygon points="12,31 50,50 50,88 12,69" fill="url(#leftFace)" stroke="#3b82f6" stroke-width="4.2" stroke-linejoin="round" />
+
+  <!-- Right Face -->
+  <polygon points="50,50 88,31 88,69 50,88" fill="url(#rightFace)" stroke="#2563eb" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Center Internal Line -->
+  <line x1="50" y1="12" x2="50" y2="50" stroke="#38bdf8" stroke-width="3" opacity="0.8" />
+
+  <!-- Connected Cyan Graph -->
+  <polyline points="26,44 40,53 32,67 44,76" stroke="#00f2fe" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)" />
+
+  <!-- Cyan Nodes -->
+  <circle cx="26" cy="44" r="4.5" fill="#00f2fe" filter="url(#glow)" />
+  <circle cx="26" cy="44" r="2.2" fill="#ffffff" />
+  
+  <circle cx="40" cy="53" r="4.5" fill="#00f2fe" filter="url(#glow)" />
+  <circle cx="40" cy="53" r="2.2" fill="#ffffff" />
+
+  <circle cx="32" cy="67" r="4.5" fill="#00f2fe" filter="url(#glow)" />
+  <circle cx="32" cy="67" r="2.2" fill="#ffffff" />
+
+  <circle cx="44" cy="76" r="4.5" fill="#00f2fe" filter="url(#glow)" />
+  <circle cx="44" cy="76" r="2.2" fill="#ffffff" />
+</svg>

@@ -1,0 +1,47 @@
+# Python
+venv/
+**/venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.pkl
+**/*.pkl
+
+# Node.js
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Databases and Local Generated Artifacts
+*.db
+*.db-journal
+backend/glassbox.db
+backend/data/raw/*
+!backend/data/raw/.gitkeep
+backend/data/cleaned/*
+!backend/data/cleaned/.gitkeep
+backend/data/models/*
+!backend/data/models/.gitkeep
+data/raw/*
+data/cleaned/*
+data/reports/*
+*.mp4
+
+# Environment Variables
+.env
+*.env
+.env.local
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
