@@ -3,7 +3,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
 # Import Base and all models so SQLAlchemy registers them
-from app.db.models import Base, SessionModel, DatasetModel, ExperimentModel, ReportModel
+from app.db.models import Base, SessionModel, DatasetModel, ExperimentModel, ReportModel, SupportMessageModel
 
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./glassbox.db")
 

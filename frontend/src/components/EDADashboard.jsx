@@ -186,7 +186,7 @@ function EDADashboard({
     if (distInfo.type === 'numeric' && distInfo.counts && distInfo.bin_edges) {
       const labels = distInfo.bin_edges.slice(0, -1).map((edge, i) => {
         const nextEdge = distInfo.bin_edges[i + 1]
-        return `${edge} - ${nextEdge}`
+        return `${edge} to ${nextEdge}`
       })
       chartData = {
         labels,
@@ -872,13 +872,13 @@ function EDADashboard({
                   >
                     <td style={{ padding: '10px 12px', fontWeight: 600 }}>{colName}</td>
                     <td style={{ padding: '10px 12px', color: '#a78bfa' }}>{dtype}</td>
-                    <td style={{ padding: '10px 12px', color: '#94a3b8' }}>{stat ? stat.mean ?? '—' : '—'}</td>
-                    <td style={{ padding: '10px 12px', color: '#94a3b8' }}>{stat ? stat.median ?? '—' : '—'}</td>
-                    <td style={{ padding: '10px 12px', color: '#94a3b8' }}>{stat ? stat.std ?? '—' : '—'}</td>
-                    <td style={{ padding: '10px 12px', color: '#94a3b8' }}>{stat ? stat.min ?? '—' : '—'}</td>
-                    <td style={{ padding: '10px 12px', color: '#94a3b8' }}>{stat ? stat.max ?? '—' : '—'}</td>
-                    <td style={{ padding: '10px 12px', color: '#94a3b8' }}>{stat ? stat.q25 ?? '—' : '—'}</td>
-                    <td style={{ padding: '10px 12px', color: '#94a3b8' }}>{stat ? stat.q75 ?? '—' : '—'}</td>
+                    <td style={{ padding: '10px 12px', color: '#94a3b8' }}>{stat ? stat.mean ?? 'N/A' : 'N/A'}</td>
+                    <td style={{ padding: '10px 12px', color: '#94a3b8' }}>{stat ? stat.median ?? 'N/A' : 'N/A'}</td>
+                    <td style={{ padding: '10px 12px', color: '#94a3b8' }}>{stat ? stat.std ?? 'N/A' : 'N/A'}</td>
+                    <td style={{ padding: '10px 12px', color: '#94a3b8' }}>{stat ? stat.min ?? 'N/A' : 'N/A'}</td>
+                    <td style={{ padding: '10px 12px', color: '#94a3b8' }}>{stat ? stat.max ?? 'N/A' : 'N/A'}</td>
+                    <td style={{ padding: '10px 12px', color: '#94a3b8' }}>{stat ? stat.q25 ?? 'N/A' : 'N/A'}</td>
+                    <td style={{ padding: '10px 12px', color: '#94a3b8' }}>{stat ? stat.q75 ?? 'N/A' : 'N/A'}</td>
                     <td style={{ padding: '10px 12px', color: missing === '0%' ? '#10b981' : '#f59e0b' }}>
                       {missing}
                     </td>

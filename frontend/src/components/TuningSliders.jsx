@@ -30,7 +30,6 @@ const MODEL_NAMES = {
   logistic_regression: 'Logistic Regression',
   random_forest: 'Random Forest',
   decision_tree: 'Decision Tree',
-  knn: 'K-Nearest Neighbors (KNN)',
   svm: 'Support Vector Machine (SVM)',
   linear_regression: 'Linear Regression'
 }
@@ -54,9 +53,6 @@ const SLIDER_CONFIGS = {
   decision_tree: [
     { name: 'max_depth', label: 'Max Tree Depth', min: 1, max: 20, step: 1, isFloat: false },
     { name: 'min_samples_split', label: 'Min Samples Split', min: 2, max: 10, step: 1, isFloat: false }
-  ],
-  knn: [
-    { name: 'n_neighbors', label: 'Number of Neighbors (k)', min: 1, max: 25, step: 1, isFloat: false }
   ],
   svm: [
     { name: 'C', label: 'Penalty Parameter (C)', min: 0.01, max: 10.0, step: 0.05, isFloat: true }
@@ -546,7 +542,7 @@ function TuningSliders({
               <div style={{ background: '#0f172a', padding: '12px', borderRadius: '10px', border: '1px solid #334155' }}>
                 <div style={{ fontSize: '11px', color: '#64748b', textTransform: 'uppercase' }}>Train Score</div>
                 <div style={{ fontSize: '22px', fontWeight: 800, color: '#f8fafc', marginTop: '4px' }}>
-                  {liveEvaluation ? `${(liveEvaluation.train_score * 100).toFixed(1)}%` : '—'}
+                  {liveEvaluation ? `${(liveEvaluation.train_score * 100).toFixed(1)}%` : 'N/A'}
                 </div>
               </div>
             </div>

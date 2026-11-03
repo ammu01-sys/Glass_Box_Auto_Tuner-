@@ -17,17 +17,15 @@ MODEL_REGISTRY = {
         "logistic_regression": LogisticRegression,
         "decision_tree": DecisionTreeClassifier,
         "random_forest": RandomForestClassifier,
-        "knn": KNeighborsClassifier,
         "svm": SVC,
     },
     "regression": {
         "linear_regression": LinearRegression,
         "decision_tree": DecisionTreeRegressor,
-        "random_forest": RandomForestRegressor,
     },
 }
 ```
-This is exactly what makes the system "auto" — adding a 6th classification model later means adding one line here, not rewriting the training loop.
+This is exactly what makes the system "auto" — adding a 5th classification model later means adding one line here, not rewriting the training loop.
 
 ### 4.2 Training loop with cross-validation
 ```python
@@ -66,7 +64,7 @@ def tune_model(model_name, X_train, y_train, task_type, n_trials=30):
                 "max_depth": trial.suggest_int("max_depth", 2, 20),
                 "min_samples_split": trial.suggest_int("min_samples_split", 2, 10),
             }
-            ModelClass = RandomForestClassifier if task_type == "classification" else RandomForestRegressor
+            ModelClass = RandomForestClassifier
             model = ModelClass(random_state=42, **params)
         # ... add elif branches per model type
 
@@ -87,7 +85,7 @@ After tuning, re-run cross-validation on the tuned top-2 and pick whichever wins
 
 ## Done When
 
-- [ ] All 5 classification models and 2–3 regression models train successfully on the respective benchmark datasets.
+- [ ] All 4 classification models and 2 regression models train successfully on the respective benchmark datasets.
 - [ ] Leaderboard correctly ranks models and flags any with >10% train/test accuracy gap.
 - [ ] Optuna tuning runs on top-2 models and the result is provably better (or equal) to the untuned baseline.
 - [ ] `study.trials` history is persisted (not discarded) for use in Phase 6's 3D visualization.

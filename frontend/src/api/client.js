@@ -127,12 +127,58 @@ export async function getSessionState(datasetId, targetCol = null) {
   }
 }
 
+export async function getSessionStats() {
+  try {
+    const r = await api.get('/api/session/stats')
+    return r.data
+  } catch (e) {
+    return { status: 'error', sessions: 0, datasets: 0, models: 0 }
+  }
+}
+
 export async function getSessionHistory() {
   try {
     const r = await api.get('/api/session/history')
     return r.data
   } catch (e) {
     return { status: 'error', message: e.message, history: [] }
+  }
+}
+
+export async function deleteSessionHistoryItem(datasetId) {
+  try {
+    const r = await api.delete(`/api/session/${datasetId}`)
+    return r.data
+  } catch (e) {
+    return { status: 'error', message: e.response?.data?.detail || e.message }
+  }
+}
+
+export async function clearAllSessionHistory() {
+  try {
+    const r = await api.delete('/api/session/history/clear')
+    return r.data
+  } catch (e) {
+    return { status: 'error', message: e.response?.data?.detail || e.message }
+  }
+}
+
+// --- Support & Contact Inquiries ---
+
+export async function sendSupportInquiry({ name, email, subject, message }) {
+  try {
+    const r = await api.post('/api/support/send', {
+      name,
+      email,
+      subject,
+      message
+    })
+    return r.data
+  } catch (e) {
+    return {
+      status: 'error',
+      message: e.response?.data?.detail || e.message || 'Failed to submit inquiry'
+    }
   }
 }
 
@@ -157,6 +203,19 @@ export async function authLogin(email, password) {
     const r = await api.post('/api/auth/login', {
       email,
       password
+    })
+    return r.data
+  } catch (e) {
+    const errorMsg = e.response?.data?.detail || e.message
+    return { status: 'error', message: errorMsg }
+  }
+}
+
+export async function authGoogle(email = 'b-28168@student.usa.edu.pk', fullName = 'Amna Ahmad') {
+  try {
+    const r = await api.post('/api/auth/google', {
+      email,
+      full_name: fullName
     })
     return r.data
   } catch (e) {

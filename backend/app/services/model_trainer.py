@@ -3,8 +3,7 @@ import numpy as np
 import joblib
 from sklearn.linear_model import LogisticRegression, LinearRegression
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
-from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
-from sklearn.neighbors import KNeighborsClassifier
+from sklearn.ensemble import RandomForestClassifier
 from sklearn.svm import SVC
 from sklearn.model_selection import cross_validate
 from sklearn.pipeline import Pipeline
@@ -17,13 +16,11 @@ MODEL_REGISTRY = {
         "logistic_regression": (LogisticRegression, {"max_iter": 1000, "random_state": 42}),
         "decision_tree": (DecisionTreeClassifier, {"random_state": 42}),
         "random_forest": (RandomForestClassifier, {"n_estimators": 100, "random_state": 42}),
-        "knn": (KNeighborsClassifier, {"n_neighbors": 5}),
         "svm": (SVC, {"probability": True, "random_state": 42}),
     },
     "regression": {
         "linear_regression": (LinearRegression, {}),
         "decision_tree": (DecisionTreeRegressor, {"random_state": 42}),
-        "random_forest": (RandomForestRegressor, {"n_estimators": 100, "random_state": 42}),
     },
 }
 

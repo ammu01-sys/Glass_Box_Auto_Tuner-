@@ -1,4 +1,6 @@
+// Main AutoML Workbench dashboard orchestrating the 6-step machine learning pipeline from upload to export.
 import React, { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { checkHealth, getSessionState, authGetMe } from './api/client'
 import UploadPanel from './components/UploadPanel'
 import EDADashboard from './components/EDADashboard'
@@ -7,7 +9,7 @@ import TuningSliders from './components/TuningSliders'
 import XAIPanel from './components/XAIPanel'
 import ExportButton from './components/ExportButton'
 import GlassBoxLogo from './components/GlassBoxLogo'
-import LandingPage from './components/LandingPage'
+import LandingPage from './pages/LandingPage'
 import AuthModal from './components/AuthModal'
 import ProjectHistoryModal from './components/ProjectHistoryModal'
 
@@ -21,6 +23,7 @@ const steps = [
 ]
 
 function App() {
+  const navigate = useNavigate()
   const [view, setView] = useState('workbench') // 'landing' or 'workbench'
   const [sessionId, setSessionId] = useState(null)
   const [datasetId, setDatasetId] = useState(null)
@@ -50,16 +53,37 @@ function App() {
       const res = await checkHealth()
       setApiStatus(res && res.status === 'ok' ? 'connected' : 'offline')
 
-      // Check existing auth token
+      // Check existing auth token and cached user
+      const cachedUser = localStorage.getItem('glassbox_user')
+      const savedAvatar = localStorage.getItem('glassbox_avatar')
       const token = localStorage.getItem('glassbox_auth_token')
+
+      let activeUser = null
+      if (cachedUser) {
+        try {
+          activeUser = JSON.parse(cachedUser)
+        } catch {}
+      }
+
       if (token) {
         const userRes = await authGetMe()
         if (userRes && userRes.status === 'ok') {
-          setCurrentUser(userRes.user)
-        } else {
-          localStorage.removeItem('glassbox_auth_token')
-          localStorage.removeItem('glassbox_user')
+          activeUser = { ...userRes.user, ...(activeUser || {}) }
         }
+      }
+
+      if (activeUser) {
+        if (!activeUser.picture && savedAvatar) {
+          activeUser.picture = savedAvatar
+        }
+        setCurrentUser(activeUser)
+      } else {
+        const defaultProfile = {
+          full_name: 'Amna Ahmad',
+          email: 'amna14ahmad@gmail.com',
+          picture: savedAvatar || null
+        }
+        setCurrentUser(defaultProfile)
       }
 
       // Auto-Restore Session if datasetId was saved in localStorage
@@ -104,6 +128,23 @@ function App() {
       if (targetCol) localStorage.setItem('glassbox_target_col', targetCol)
     }
   }, [datasetId, currentStep, targetCol])
+
+  // Sync user state from storage changes (e.g. from Profile page)
+  useEffect(() => {
+    const handleStorageChange = () => {
+      try {
+        const userStr = localStorage.getItem('glassbox_user')
+        const savedAvatar = localStorage.getItem('glassbox_avatar')
+        if (userStr) {
+          const u = JSON.parse(userStr)
+          if (!u.picture && savedAvatar) u.picture = savedAvatar
+          setCurrentUser(u)
+        }
+      } catch {}
+    }
+    window.addEventListener('storage', handleStorageChange)
+    return () => window.removeEventListener('storage', handleStorageChange)
+  }, [])
 
   // Load a specific dataset from project history or demo launcher
   const handleLoadDataset = async (targetDatasetId) => {
@@ -173,6 +214,46 @@ function App() {
       setExplainData(null)
       setCurrentStep(0)
     }
+  }
+
+  const handleDeleteDataset = (deletedId) => {
+    if (datasetId === deletedId) {
+      localStorage.removeItem('glassbox_dataset_id')
+      localStorage.removeItem('glassbox_step')
+      localStorage.removeItem('glassbox_target_col')
+      setDatasetId(null)
+      setSessionId(null)
+      setFilename(null)
+      setRows(null)
+      setColumns(null)
+      setTaskType(null)
+      setTargetCol(null)
+      setEdaData(null)
+      setLeaderboard(null)
+      setBestModel(null)
+      setTuningResults(null)
+      setExplainData(null)
+      setCurrentStep(0)
+    }
+  }
+
+  const handleClearAllDatasets = () => {
+    localStorage.removeItem('glassbox_dataset_id')
+    localStorage.removeItem('glassbox_step')
+    localStorage.removeItem('glassbox_target_col')
+    setDatasetId(null)
+    setSessionId(null)
+    setFilename(null)
+    setRows(null)
+    setColumns(null)
+    setTaskType(null)
+    setTargetCol(null)
+    setEdaData(null)
+    setLeaderboard(null)
+    setBestModel(null)
+    setTuningResults(null)
+    setExplainData(null)
+    setCurrentStep(0)
   }
 
   const handleLogout = () => {
@@ -407,6 +488,8 @@ function App() {
           isOpen={historyModalOpen}
           onClose={() => setHistoryModalOpen(false)}
           onSelectDataset={handleLoadDataset}
+          onDeleteDataset={handleDeleteDataset}
+          onClearAllDatasets={handleClearAllDatasets}
         />
       </>
     )
@@ -467,7 +550,7 @@ function App() {
         {/* Left section: Logo container & Home link */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '20px' }}>
           <div
-            onClick={() => setView('landing')}
+            onClick={() => navigate('/')}
             style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }}
             title="Return to Landing Page"
           >
@@ -501,7 +584,7 @@ function App() {
           </div>
 
           <button
-            onClick={() => setView('landing')}
+            onClick={() => navigate('/')}
             className="nav-btn"
             style={{
               padding: '6px 12px',
@@ -567,19 +650,67 @@ function App() {
           )}
 
           {currentUser ? (
-            <div
+            <button
+              type="button"
+              onClick={() => navigate('/profile')}
+              title="Open Profile Settings"
               style={{
-                padding: '5px 10px',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                padding: '4px 12px 4px 6px',
                 borderRadius: '16px',
-                background: 'rgba(56, 189, 248, 0.1)',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
+                background: 'rgba(56, 189, 248, 0.12)',
+                border: '1px solid rgba(56, 189, 248, 0.35)',
                 color: '#38bdf8',
                 fontSize: '12px',
-                fontWeight: 600
+                fontWeight: 600,
+                cursor: 'pointer',
+                transition: 'all 0.2s ease',
+                textDecoration: 'none'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.background = 'rgba(56, 189, 248, 0.22)'
+                e.currentTarget.style.borderColor = 'rgba(56, 189, 248, 0.6)'
+                e.currentTarget.style.transform = 'translateY(-1px)'
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.background = 'rgba(56, 189, 248, 0.12)'
+                e.currentTarget.style.borderColor = 'rgba(56, 189, 248, 0.35)'
+                e.currentTarget.style.transform = 'translateY(0)'
               }}
             >
-              👤 {currentUser.full_name || currentUser.email}
-            </div>
+              {currentUser.picture ? (
+                <img
+                  src={currentUser.picture}
+                  alt={currentUser.full_name || 'Profile'}
+                  style={{
+                    width: '20px',
+                    height: '20px',
+                    borderRadius: '50%',
+                    objectFit: 'cover'
+                  }}
+                />
+              ) : (
+                <span
+                  style={{
+                    width: '20px',
+                    height: '20px',
+                    borderRadius: '50%',
+                    background: 'linear-gradient(135deg, #3b82f6, #8b5cf6)',
+                    color: '#ffffff',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontSize: '10px',
+                    fontWeight: 700
+                  }}
+                >
+                  {(currentUser.full_name || currentUser.email || 'A').slice(0, 1).toUpperCase()}
+                </span>
+              )}
+              <span>{currentUser.full_name || currentUser.email}</span>
+            </button>
           ) : (
             <button
               onClick={() => setAuthModalOpen(true)}
@@ -762,6 +893,8 @@ function App() {
         isOpen={historyModalOpen}
         onClose={() => setHistoryModalOpen(false)}
         onSelectDataset={handleLoadDataset}
+        onDeleteDataset={handleDeleteDataset}
+        onClearAllDatasets={handleClearAllDatasets}
       />
     </div>
   )

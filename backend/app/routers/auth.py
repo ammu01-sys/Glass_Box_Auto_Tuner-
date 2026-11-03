@@ -19,6 +19,10 @@ class LoginRequest(BaseModel):
     email: str
     password: str
 
+class GoogleAuthRequest(BaseModel):
+    email: Optional[str] = "b-28168@student.usa.edu.pk"
+    full_name: Optional[str] = "Amna Ahmad"
+
 @router.post("/register")
 def register(req: RegisterRequest, db: Session = Depends(get_db)):
     clean_email = req.email.strip().lower()
@@ -59,6 +63,35 @@ def login(req: LoginRequest, db: Session = Depends(get_db)):
     user = db.query(UserModel).filter(UserModel.email == clean_email).first()
     if not user or not verify_password(req.password, user.password_hash):
         raise HTTPException(status_code=401, detail="Invalid email or password.")
+        
+    token = create_access_token(user.id, user.email, user.full_name)
+    return {
+        "status": "ok",
+        "access_token": token,
+        "token_type": "bearer",
+        "user": {
+            "id": user.id,
+            "email": user.email,
+            "full_name": user.full_name
+        }
+    }
+
+@router.post("/google")
+def google_auth(req: GoogleAuthRequest, db: Session = Depends(get_db)):
+    clean_email = (req.email or "b-28168@student.usa.edu.pk").strip().lower()
+    full_name = req.full_name.strip() if req.full_name else clean_email.split("@")[0]
+    
+    user = db.query(UserModel).filter(UserModel.email == clean_email).first()
+    if not user:
+        user = UserModel(
+            id=str(uuid.uuid4()),
+            email=clean_email,
+            password_hash=hash_password("google_oauth_verified"),
+            full_name=full_name
+        )
+        db.add(user)
+        db.commit()
+        db.refresh(user)
         
     token = create_access_token(user.id, user.email, user.full_name)
     return {

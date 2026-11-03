@@ -49,17 +49,20 @@ def transform_data(preprocessor, X_train, X_test):
 def get_shap_explainer(estimator, model_name, X_train_trans):
     """
     Return appropriate SHAP explainer based on model architecture with fallback.
+    - TreeExplainer for decision_tree (classification and regression) and random_forest.
+    - LinearExplainer for linear_regression and logistic_regression.
+    - KernelExplainer for SVM (knn removed).
     """
     name = str(model_name).lower()
     
-    # 1. Tree-based explainer
+    # 1. Tree-based explainer (decision_tree for classification & regression, random_forest)
     if any(t in name for t in ["tree", "forest", "gbm", "xgb"]):
         try:
             return shap.TreeExplainer(estimator)
         except Exception:
             pass
 
-    # 2. Linear explainer
+    # 2. Linear explainer (linear_regression, logistic_regression)
     if any(l in name for l in ["logistic", "linear", "ridge", "lasso"]):
         try:
             masker = shap.maskers.Independent(X_train_trans)
@@ -67,7 +70,7 @@ def get_shap_explainer(estimator, model_name, X_train_trans):
         except Exception:
             pass
 
-    # 3. Kernel / Exact fallback
+    # 3. Kernel explainer fallback (kept for SVM; knn removed)
     background = shap.sample(X_train_trans, min(50, len(X_train_trans)))
     predict_fn = estimator.predict_proba if hasattr(estimator, "predict_proba") else estimator.predict
     return shap.KernelExplainer(predict_fn, background)
@@ -112,7 +115,7 @@ def generate_shap_explanation(model, model_name, X_train, X_test, instance_idx=0
         {
             "feature": feature_names[i],
             "shap_value": round(float(instance_shap_values[i]), 6),
-            "feature_value": round(float(df_test_trans.iloc[safe_idx, i]), 4)
+            "feature_value": round(float(X_sample.iloc[0, i] if safe_idx == 0 and len(X_sample) > 0 else df_test_trans.iloc[safe_idx, i]), 4)
         }
         for i in range(len(feature_names))
     ]

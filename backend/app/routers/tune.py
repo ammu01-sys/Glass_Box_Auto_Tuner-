@@ -87,6 +87,7 @@ def tune(req: TuneRequest, db: Session = Depends(get_db)):
             "n_trials": result["n_trials"],
             "trial_count": len(result["trial_history"]),
             "trial_history": result["trial_history"],
+            "tunable": result.get("tunable", True),
         })
 
         if result["best_score"] > best_score:

@@ -6,7 +6,7 @@
 
 ## 1. What This Project Is
 
-A web platform that takes a raw CSV/Excel file from a user and, with zero manual configuration, cleans it, explores it, trains 5–7 machine learning models on it, picks the best one, and then **explains in plain terms why that model made the predictions it made** — using SHAP and LIME — instead of just handing back a number.
+A web platform that takes a raw CSV/Excel file from a user and, with zero manual configuration, cleans it, explores it, trains 4 classification and 2 regression models on it, picks the best one, and then **explains in plain terms why that model made the predictions it made** — using SHAP and LIME — instead of just handing back a number.
 
 The thesis: most AutoML tools (PyCaret, H2O, Auto-sklearn, TPOT) are "set it and forget it" black boxes. This project is "glass box" — every stage is visible, tunable in real time via sliders, and exportable as clean Python code the user owns outside the platform.
 
@@ -74,7 +74,7 @@ If you only have time to polish one innovation deeply for the demo, make it the 
 1. User uploads CSV/Excel → validated for size (≤50MB) and format → raw dataset stored.
 2. Preprocessing service imputes missing values, drops duplicates, encodes categoricals, scales numerics → cleaned dataset.
 3. EDA service computes summary stats, correlation matrix, distribution plots → insights JSON for the frontend.
-4. System auto-detects classification vs. regression from the target column, trains 5 models (classification) or 2–3 (regression).
+4. System auto-detects classification vs. regression from the target column, trains 4 classification and 2 regression models.
 5. Auto-tuning service runs Optuna on the top 2 candidates, cross-validates, picks a winner.
 6. XAI service runs SHAP (subsampled to ≤500 rows to control runtime) and LIME on the winner.
 7. Dashboard renders everything; user can export a PDF/Excel report or eject the pipeline to a standalone script.
@@ -101,7 +101,6 @@ If you only have time to polish one innovation deeply for the demo, make it the 
 | Dataset | Task | Rows | Notes |
 |---|---|---|---|
 | Titanic Survival | Binary classification | 891 | Kaggle standard |
-| Iris | Multi-class classification | 150 | `sklearn.datasets.load_iris()` |
 | **California Housing** (not Boston) | Regression | 20,640 | `sklearn.datasets.fetch_california_housing()` — Boston Housing was removed from scikit-learn 1.2+ over documented ethical issues in the data; using it will both error out on a current install and invite an uncomfortable question in your viva |
 
 ---
@@ -172,7 +171,7 @@ glassbox/
 - Every endpoint returns a consistent JSON envelope: `{ "status": "ok|error", "data": {...}, "message": "" }`.
 - Model artifacts saved as `.pkl` via `joblib`, named `{session_id}_{model_name}.pkl`.
 - SHAP computation always subsampled to `min(500, len(test_set))` rows — this is in your own risk register, don't skip it.
-- Every new model in the training module must implement a common interface (`fit`, `predict`, `get_params`) so the leaderboard and tuner can treat all 5–7 models identically — this is what makes "auto" in AutoML actually auto.
+- Every new model in the training module must implement a common interface (`fit`, `predict`, `get_params`) so the leaderboard and tuner can treat all 4 classification and 2 regression models identically — this is what makes "auto" in AutoML actually auto.
 
 ---
 

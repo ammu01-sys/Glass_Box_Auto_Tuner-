@@ -49,3 +49,15 @@ class ReportModel(Base):
     report_path = Column(String)
     report_type = Column(String)  # "pdf" or "excel"
     created_at = Column(DateTime, default=datetime.utcnow)
+
+class SupportMessageModel(Base):
+    __tablename__ = "support_messages"
+    id = Column(String, primary_key=True)
+    name = Column(String, nullable=False)
+    email = Column(String, nullable=False)
+    subject = Column(String, nullable=False)
+    message = Column(Text, nullable=False)
+    recipients = Column(String, nullable=False)
+    status = Column(String, default="queued")
+    created_at = Column(DateTime, default=datetime.utcnow)
+

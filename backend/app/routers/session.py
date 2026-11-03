@@ -4,7 +4,7 @@ import pandas as pd
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from app.db.init_db import get_db
-from app.db.models import SessionModel, DatasetModel, ExperimentModel
+from app.db.models import SessionModel, DatasetModel, ExperimentModel, ReportModel
 from app.services.eda_engine import (
     generate_summary,
     correlation_matrix,
@@ -28,6 +28,28 @@ def resolve_file_path(path):
     if os.path.exists(alt):
         return alt
     return None
+
+@router.get("/stats")
+def get_session_stats(db: Session = Depends(get_db)):
+    """Returns real-time session, dataset, and trained model counts for profile and dashboard."""
+    try:
+        session_count = db.query(SessionModel).count()
+        dataset_count = db.query(DatasetModel).count()
+        model_count = db.query(ExperimentModel).count()
+        return {
+            "status": "ok",
+            "sessions": session_count,
+            "datasets": dataset_count,
+            "models": model_count
+        }
+    except Exception as e:
+        return {
+            "status": "error",
+            "message": str(e),
+            "sessions": 0,
+            "datasets": 0,
+            "models": 0
+        }
 
 @router.get("/history")
 def get_session_history(db: Session = Depends(get_db)):
@@ -194,3 +216,73 @@ def get_session_state(dataset_id: str, target_col: str = Query(default=None), db
         "best_score": best_score,
         "models_trained": len(experiments)
     }
+
+
+@router.delete("/history/clear")
+def clear_all_history(db: Session = Depends(get_db)):
+    """Clears all session datasets, experiments, and reports from the database."""
+    try:
+        datasets = db.query(DatasetModel).all()
+        for ds in datasets:
+            for p in [ds.raw_path, ds.cleaned_path]:
+                if p:
+                    resolved = resolve_file_path(p)
+                    if resolved and os.path.exists(resolved) and "demo" not in resolved.lower():
+                        try:
+                            os.remove(resolved)
+                        except Exception:
+                            pass
+
+        db.query(ExperimentModel).delete(synchronize_session=False)
+        db.query(ReportModel).delete(synchronize_session=False)
+        db.query(DatasetModel).delete(synchronize_session=False)
+        db.query(SessionModel).delete(synchronize_session=False)
+        db.commit()
+        return {"status": "ok", "message": "All session history cleared successfully."}
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@router.delete("/{dataset_id}")
+def delete_session(dataset_id: str, db: Session = Depends(get_db)):
+    """Deletes a specific saved dataset and all associated experiments/reports from the database."""
+    dataset = db.query(DatasetModel).filter(DatasetModel.id == dataset_id).first()
+    if not dataset:
+        raise HTTPException(status_code=404, detail=f"Dataset {dataset_id} not found in database.")
+
+    session_id = dataset.session_id
+
+    # Clean up physical files if not demo
+    for p in [dataset.raw_path, dataset.cleaned_path]:
+        if p:
+            resolved = resolve_file_path(p)
+            if resolved and os.path.exists(resolved) and "demo" not in resolved.lower():
+                try:
+                    os.remove(resolved)
+                except Exception:
+                    pass
+
+    # Delete reports on disk
+    reports = db.query(ReportModel).filter(ReportModel.session_id == session_id).all()
+    for r in reports:
+        if r.report_path:
+            resolved = resolve_file_path(r.report_path)
+            if resolved and os.path.exists(resolved):
+                try:
+                    os.remove(resolved)
+                except Exception:
+                    pass
+
+    # Delete database records
+    db.query(ExperimentModel).filter(ExperimentModel.session_id == session_id).delete(synchronize_session=False)
+    db.query(ReportModel).filter(ReportModel.session_id == session_id).delete(synchronize_session=False)
+    db.query(DatasetModel).filter(DatasetModel.id == dataset_id).delete(synchronize_session=False)
+
+    remaining_datasets = db.query(DatasetModel).filter(DatasetModel.session_id == session_id).count()
+    if remaining_datasets == 0 and session_id:
+        db.query(SessionModel).filter(SessionModel.id == session_id).delete(synchronize_session=False)
+
+    db.commit()
+    return {"status": "ok", "message": f"Dataset {dataset_id} and associated experiments deleted from database."}
+

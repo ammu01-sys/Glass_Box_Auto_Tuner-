@@ -173,7 +173,7 @@ function UploadPanel({
           boxShadow: '0 25px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.02)'
         }}
       >
-        {/* SECTION A — shown when uploadState === 'idle' or 'error' */}
+        {/* SECTION A: shown when uploadState === 'idle' or 'error' */}
         {(uploadState === 'idle' || uploadState === 'error') && (
           <div style={{ padding: '32px' }}>
             {uploadState === 'error' && errorMessage && (
@@ -337,7 +337,7 @@ function UploadPanel({
           </div>
         )}
 
-        {/* SECTION B — shown when uploadState === 'uploaded' */}
+        {/* SECTION B: shown when uploadState === 'uploaded' */}
         {uploadState === 'uploaded' && (
           <div>
             {/* Top strip */}
@@ -610,7 +610,7 @@ function UploadPanel({
           </div>
         )}
 
-        {/* SECTION D — shown when uploadState === 'done' */}
+        {/* SECTION D: shown when uploadState === 'done' */}
         {uploadState === 'done' && (
           <div>
             {/* Top strip */}

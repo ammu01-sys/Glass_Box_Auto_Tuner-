@@ -79,7 +79,7 @@ def preprocess(df: pd.DataFrame, target_col: str) -> dict:
 ```
 
 ### 2.3 Task-type auto-detection
-This is what later decides "5 models" vs "2–3 models":
+This is what later decides "4 classification and 2 regression models":
 ```python
 def detect_task_type(df: pd.DataFrame, target_col: str) -> str:
     if df[target_col].dtype == "object" or df[target_col].nunique() <= 20:
@@ -104,16 +104,15 @@ Combine missing %, duplicate %, and outlier % into a single 0–100 score shown 
 
 ---
 
-## Test it against your 3 benchmark datasets
+## Test it against your 2 benchmark datasets
 
 - Titanic: confirm `Age` gets median-imputed, `Embarked` mode-imputed, `Sex`/`Embarked` one-hot encoded.
-- Iris: confirm zero missing values, task type detected as classification (3 classes).
 - California Housing: confirm task type detected as regression (continuous `MedHouseVal` target).
 
 ## Done When
 
 - [ ] `/upload` accepts CSV and Excel, rejects >50MB and malformed files with a clear error.
-- [ ] Preprocessing handles missing values, duplicates, encoding, and flags outliers without crashing on any of the 3 benchmark datasets.
-- [ ] Task-type detection is correct on all 3 benchmark datasets.
+- [ ] Preprocessing handles missing values, duplicates, encoding, and flags outliers without crashing on either of the 2 benchmark datasets.
+- [ ] Task-type detection is correct on both 2 benchmark datasets.
 - [ ] Every transformation is captured in a `log` list (this is what Phase 6's code exporter will consume).
 - [ ] Unit tests written for `preprocess()` and `detect_task_type()` (pytest) — start your test suite now, not in Phase 7.

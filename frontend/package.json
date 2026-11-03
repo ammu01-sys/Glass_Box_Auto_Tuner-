@@ -14,9 +14,11 @@
     "@react-three/fiber": "^9.6.1",
     "axios": "^1.18.1",
     "chart.js": "^4.5.1",
+    "framer-motion": "^14.4.0",
     "react": "^19.2.7",
     "react-chartjs-2": "^5.3.1",
     "react-dom": "^19.2.7",
+    "react-router-dom": "^7.18.4",
     "three": "^0.185.1"
   },
   "devDependencies": {

@@ -113,7 +113,6 @@ async def load_demo_dataset(dataset_name: str = "titanic", db: Session = Depends
         demo_files = {
             "titanic": "titanic.csv",
             "california_housing": "california_housing.csv",
-            "iris": "iris.csv"
         }
         target_filename = demo_files.get(dataset_name.lower(), "titanic.csv")
         

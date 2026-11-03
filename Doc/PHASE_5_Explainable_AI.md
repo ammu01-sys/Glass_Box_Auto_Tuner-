@@ -17,11 +17,11 @@ def get_shap_explainer(model, X_train, model_name):
         return shap.TreeExplainer(model)
     elif model_name in ["logistic_regression", "linear_regression"]:
         return shap.LinearExplainer(model, X_train)
-    else:  # SVM, KNN — no closed-form, fall back to KernelExplainer
+    else:  # SVM — no closed-form, fall back to KernelExplainer
         background = shap.sample(X_train, 50)  # small background set, KernelExplainer is slow
         return shap.KernelExplainer(model.predict, background)
 ```
-`KernelExplainer` is the slow path — this is exactly why your risk register caps SHAP computation at 500 rows. For tree and linear models you're fast regardless; budget your testing time on the SVM/KNN case since that's where timeouts will actually happen.
+`KernelExplainer` is the slow path — this is exactly why your risk register caps SHAP computation at 500 rows. For tree and linear models you're fast regardless; budget your testing time on the SVM case since that's where timeouts will actually happen.
 
 ### 5.2 Generate the four plot types
 ```python

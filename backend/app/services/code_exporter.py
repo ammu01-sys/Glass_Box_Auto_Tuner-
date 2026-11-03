@@ -22,6 +22,14 @@ MODEL_CLASS_MAP = {
         "DecisionTreeClassifier",
         "from sklearn.tree import DecisionTreeClassifier",
     ),
+    "decision_tree_regressor": (
+        "DecisionTreeRegressor",
+        "from sklearn.tree import DecisionTreeRegressor",
+    ),
+    "decision_tree_regressor_tuned": (
+        "DecisionTreeRegressor",
+        "from sklearn.tree import DecisionTreeRegressor",
+    ),
     "random_forest": (
         "RandomForestClassifier",
         "from sklearn.ensemble import RandomForestClassifier",
@@ -29,14 +37,6 @@ MODEL_CLASS_MAP = {
     "random_forest_tuned": (
         "RandomForestClassifier",
         "from sklearn.ensemble import RandomForestClassifier",
-    ),
-    "knn": (
-        "KNeighborsClassifier",
-        "from sklearn.neighbors import KNeighborsClassifier",
-    ),
-    "knn_tuned": (
-        "KNeighborsClassifier",
-        "from sklearn.neighbors import KNeighborsClassifier",
     ),
     "svm": (
         "SVC",
@@ -49,14 +49,6 @@ MODEL_CLASS_MAP = {
     "linear_regression": (
         "LinearRegression",
         "from sklearn.linear_model import LinearRegression",
-    ),
-    "random_forest_regressor": (
-        "RandomForestRegressor",
-        "from sklearn.ensemble import RandomForestRegressor",
-    ),
-    "random_forest_regressor_tuned": (
-        "RandomForestRegressor",
-        "from sklearn.ensemble import RandomForestRegressor",
     ),
 }
 
@@ -108,10 +100,23 @@ def parse_preprocessing_log(log_list):
 
 def generate_pipeline_script(export_data):
     model_name = export_data["model_name"]
-    model_class, model_import = MODEL_CLASS_MAP.get(
-        model_name,
-        ("UnknownModel", "# Could not resolve model class"),
-    )
+    task_type = export_data.get("task_type", "classification")
+
+    if task_type == "regression" and model_name in ("decision_tree", "decision_tree_regressor"):
+        model_class, model_import = (
+            "DecisionTreeRegressor",
+            "from sklearn.tree import DecisionTreeRegressor",
+        )
+    elif task_type == "regression" and model_name in ("decision_tree_tuned", "decision_tree_regressor_tuned"):
+        model_class, model_import = (
+            "DecisionTreeRegressor",
+            "from sklearn.tree import DecisionTreeRegressor",
+        )
+    else:
+        model_class, model_import = MODEL_CLASS_MAP.get(
+            model_name,
+            ("UnknownModel", "# Could not resolve model class"),
+        )
 
     dropped_columns, imputation_rules, encoded_columns = parse_preprocessing_log(
         export_data.get("preprocessing_log", [])

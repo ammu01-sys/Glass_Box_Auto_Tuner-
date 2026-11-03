@@ -6,9 +6,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Glass Box — Transparent Auto-Tuner &amp; EDA Engine</title>
     <meta name="description" content="Glass Box: Transparent Auto-Tuner &amp; Exploratory Data Analysis Engine with full XAI explainability." />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body, #root {
+        width: 100%;
+        min-height: 100vh;
+        overflow-x: hidden;
+        background: #0f172a;
+      }
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: #0f172a; }
+      ::-webkit-scrollbar-thumb { 
+        background: #334155; 
+        border-radius: 3px; 
+      }
+      ::-webkit-scrollbar-thumb:hover { 
+        background: #475569; 
+      }
+      ::selection { 
+        background: rgba(59,130,246,0.3); 
+        color: #f8fafc; 
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -27,8 +27,6 @@ const MODEL_LABELS = {
   decision_tree_tuned: 'Decision Tree (Tuned)',
   random_forest: 'Random Forest',
   random_forest_tuned: 'Random Forest (Tuned)',
-  knn: 'K-Nearest Neighbors (KNN)',
-  knn_tuned: 'K-Nearest Neighbors (Tuned)',
   svm: 'Support Vector Machine (SVM)',
   svm_tuned: 'Support Vector Machine (Tuned)',
   linear_regression: 'Linear Regression'

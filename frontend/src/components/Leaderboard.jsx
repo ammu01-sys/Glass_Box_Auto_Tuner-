@@ -24,7 +24,6 @@ const MODEL_LABELS = {
   logistic_regression: 'Logistic Regression',
   decision_tree: 'Decision Tree',
   random_forest: 'Random Forest',
-  knn: 'K-Nearest Neighbors (KNN)',
   svm: 'Support Vector Machine (SVM)',
   linear_regression: 'Linear Regression'
 }
@@ -104,11 +103,11 @@ function Leaderboard({
           Training AutoML Baseline Models...
         </h3>
         <p style={{ color: '#94a3b8', fontSize: '14px', maxWidth: '500px', margin: '0 auto 16px' }}>
-          Running 5-Fold Cross Validation across {isClassification ? '5 classification' : '3 regression'} candidate models and evaluating generalization performance.
+          Running 5-Fold Cross Validation across {isClassification ? '4 classification' : '2 regression'} candidate models and evaluating generalization performance.
         </p>
         <div style={{ display: 'inline-flex', flexDirection: 'column', gap: '4px', textAlign: 'left', background: '#0f172a', padding: '12px 20px', borderRadius: '8px', border: '1px solid #334155' }}>
           <div style={{ fontSize: '12px', color: '#10b981' }}>✓ Feature matrix extracted (target leakage prevented)</div>
-          <div style={{ fontSize: '12px', color: '#60a5fa' }}>• Cross-validating Logistic Regression, Random Forest, Decision Tree, KNN, SVM...</div>
+          <div style={{ fontSize: '12px', color: '#60a5fa' }}>• Cross-validating Logistic Regression, Random Forest, Decision Tree, SVM...</div>
         </div>
       </div>
     )
@@ -460,15 +459,15 @@ function Leaderboard({
                     {isClassification ? (
                       <>
                         <td style={{ padding: '14px', color: '#94a3b8' }}>
-                          {m.cv_f1 !== null ? `${(m.cv_f1 * 100).toFixed(1)}%` : '—'}
+                          {m.cv_f1 !== null ? `${(m.cv_f1 * 100).toFixed(1)}%` : 'N/A'}
                         </td>
                         <td style={{ padding: '14px', color: '#94a3b8' }}>
-                          {m.cv_roc_auc !== null ? `${(m.cv_roc_auc * 100).toFixed(1)}%` : '—'}
+                          {m.cv_roc_auc !== null ? `${(m.cv_roc_auc * 100).toFixed(1)}%` : 'N/A'}
                         </td>
                       </>
                     ) : (
                       <td style={{ padding: '14px', color: '#94a3b8' }}>
-                        {m.cv_rmse !== null ? m.cv_rmse.toFixed(3) : '—'}
+                        {m.cv_rmse !== null ? m.cv_rmse.toFixed(3) : 'N/A'}
                       </td>
                     )}
 
