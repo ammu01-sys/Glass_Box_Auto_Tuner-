@@ -1,0 +1,202 @@
+[
+  {
+    "name": "Titanic CSV",
+    "filename": "titanic.csv",
+    "target_col": "Survived",
+    "upload_status": "ok",
+    "dataset_id": "22a70f5f-7016-4d71-aa9d-dd7f4fa07da6",
+    "upload_rows": 891,
+    "upload_cols": 12,
+    "upload_missing_summary": {
+      "Age": 177,
+      "Cabin": 687,
+      "Embarked": 2
+    },
+    "preprocess_status": "ok",
+    "task_type": "classification",
+    "original_shape": [
+      891,
+      12
+    ],
+    "reported_cleaned_shape": [
+      891,
+      8
+    ],
+    "actual_cleaned_shape": [
+      891,
+      8
+    ],
+    "before_rows": 891,
+    "after_rows": 891,
+    "before_dups": 0,
+    "after_dups": 112,
+    "before_nulls": 866,
+    "after_nulls": 0,
+    "before_null_cols": {
+      "Age": 177,
+      "Cabin": 687,
+      "Embarked": 2
+    },
+    "after_null_cols": {},
+    "logs": [
+      "Dropped column 'Cabin' \u2014 77.1% missing",
+      "Dropped identifier column 'PassengerId'",
+      "Dropped identifier column 'Name'",
+      "Dropped identifier column 'Ticket'",
+      "Task type detected as: classification",
+      "Imputed 'Age' with median (28.5)",
+      "Imputed 'Embarked' with mode (S)",
+      "Configured fold-safe imputation, scaling & One-hot encoded pipeline inside cross-validation"
+    ],
+    "outlier_flags": {
+      "Age": 66,
+      "Fare": 116
+    }
+  },
+  {
+    "name": "Titanic Excel",
+    "filename": "titanic.xlsx",
+    "target_col": "Survived",
+    "upload_status": "ok",
+    "dataset_id": "87f77f89-44ae-4696-b443-706edd16638e",
+    "upload_rows": 891,
+    "upload_cols": 12,
+    "upload_missing_summary": {
+      "Age": 177,
+      "Cabin": 687,
+      "Embarked": 2
+    },
+    "preprocess_status": "ok",
+    "task_type": "classification",
+    "original_shape": [
+      891,
+      12
+    ],
+    "reported_cleaned_shape": [
+      891,
+      8
+    ],
+    "actual_cleaned_shape": [
+      891,
+      8
+    ],
+    "before_rows": 891,
+    "after_rows": 891,
+    "before_dups": 0,
+    "after_dups": 112,
+    "before_nulls": 866,
+    "after_nulls": 0,
+    "before_null_cols": {
+      "Age": 177,
+      "Cabin": 687,
+      "Embarked": 2
+    },
+    "after_null_cols": {},
+    "logs": [
+      "Dropped column 'Cabin' \u2014 77.1% missing",
+      "Dropped identifier column 'PassengerId'",
+      "Dropped identifier column 'Name'",
+      "Dropped identifier column 'Ticket'",
+      "Task type detected as: classification",
+      "Imputed 'Age' with median (28.5)",
+      "Imputed 'Embarked' with mode (S)",
+      "Configured fold-safe imputation, scaling & One-hot encoded pipeline inside cross-validation"
+    ],
+    "outlier_flags": {
+      "Age": 66,
+      "Fare": 116
+    }
+  },
+  {
+    "name": "California Housing CSV",
+    "filename": "california_housing.csv",
+    "target_col": "MedHouseVal",
+    "upload_status": "ok",
+    "dataset_id": "0f463bf9-b55a-4111-9106-97ef54993ee5",
+    "upload_rows": 20640,
+    "upload_cols": 9,
+    "upload_missing_summary": {},
+    "preprocess_status": "ok",
+    "task_type": "regression",
+    "original_shape": [
+      20640,
+      9
+    ],
+    "reported_cleaned_shape": [
+      20640,
+      9
+    ],
+    "actual_cleaned_shape": [
+      20640,
+      9
+    ],
+    "before_rows": 20640,
+    "after_rows": 20640,
+    "before_dups": 0,
+    "after_dups": 0,
+    "before_nulls": 0,
+    "after_nulls": 0,
+    "before_null_cols": {},
+    "after_null_cols": {},
+    "logs": [
+      "Task type detected as: regression",
+      "Configured fold-safe imputation, scaling & One-hot encoded pipeline inside cross-validation"
+    ],
+    "outlier_flags": {
+      "MedInc": 681,
+      "HouseAge": 0,
+      "AveRooms": 511,
+      "AveBedrms": 1424,
+      "Population": 1196,
+      "AveOccup": 711,
+      "Latitude": 0,
+      "Longitude": 0
+    }
+  },
+  {
+    "name": "California Housing Excel",
+    "filename": "california_housing.xlsx",
+    "target_col": "MedHouseVal",
+    "upload_status": "ok",
+    "dataset_id": "05b6cc75-66a1-44e9-8ed2-5bc2b2a1e93b",
+    "upload_rows": 20640,
+    "upload_cols": 9,
+    "upload_missing_summary": {},
+    "preprocess_status": "ok",
+    "task_type": "regression",
+    "original_shape": [
+      20640,
+      9
+    ],
+    "reported_cleaned_shape": [
+      20640,
+      9
+    ],
+    "actual_cleaned_shape": [
+      20640,
+      9
+    ],
+    "before_rows": 20640,
+    "after_rows": 20640,
+    "before_dups": 0,
+    "after_dups": 0,
+    "before_nulls": 0,
+    "after_nulls": 0,
+    "before_null_cols": {},
+    "after_null_cols": {},
+    "logs": [
+      "Task type detected as: regression",
+      "Configured fold-safe imputation, scaling & One-hot encoded pipeline inside cross-validation"
+    ],
+    "outlier_flags": {
+      "MedInc": 681,
+      "HouseAge": 0,
+      "AveRooms": 511,
+      "AveBedrms": 1424,
+      "Population": 1196,
+      "AveOccup": 711,
+      "Latitude": 0,
+      "Longitude": 0
+    }
+  }
+]

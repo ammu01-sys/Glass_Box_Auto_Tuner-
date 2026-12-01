@@ -1,0 +1,458 @@
+{
+  "total_metrics": 50,
+  "passed_metrics": 50,
+  "titanic_rows": [
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "logistic_regression",
+      "metric": "CV Accuracy (mean)",
+      "platform_val": 0.796405003447257,
+      "independent_val": 0.796405003447257,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "logistic_regression",
+      "metric": "CV Accuracy (std)",
+      "platform_val": 0.01922503724087321,
+      "independent_val": 0.01922503724087321,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "logistic_regression",
+      "metric": "CV F1-Score (mean)",
+      "platform_val": 0.7943970818846507,
+      "independent_val": 0.7943970818846507,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "logistic_regression",
+      "metric": "CV F1-Score (std)",
+      "platform_val": 0.022115292959511288,
+      "independent_val": 0.022115292959511288,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "logistic_regression",
+      "metric": "CV ROC-AUC (mean)",
+      "platform_val": 0.8555926295346357,
+      "independent_val": 0.8555926295346357,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "logistic_regression",
+      "metric": "CV ROC-AUC (std)",
+      "platform_val": 0.023065631657649868,
+      "independent_val": 0.023065631657649868,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "logistic_regression",
+      "metric": "Train Accuracy",
+      "platform_val": 0.8075842696629213,
+      "independent_val": 0.8075842696629213,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "logistic_regression",
+      "metric": "Overfitting Gap (Train - CV)",
+      "platform_val": 0.01117926621566434,
+      "independent_val": 0.01117926621566434,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "logistic_regression",
+      "metric": "Overfitting Flag (>0.10)",
+      "platform_val": false,
+      "independent_val": false,
+      "delta": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "decision_tree",
+      "metric": "CV Accuracy (mean)",
+      "platform_val": 0.7753767359401162,
+      "independent_val": 0.7753767359401162,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "decision_tree",
+      "metric": "CV Accuracy (std)",
+      "platform_val": 0.03401556338587136,
+      "independent_val": 0.03401556338587136,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "decision_tree",
+      "metric": "CV F1-Score (mean)",
+      "platform_val": 0.7748322281780364,
+      "independent_val": 0.7748322281780364,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "decision_tree",
+      "metric": "CV F1-Score (std)",
+      "platform_val": 0.03506024930248322,
+      "independent_val": 0.03506024930248322,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "decision_tree",
+      "metric": "CV ROC-AUC (mean)",
+      "platform_val": 0.7633340589806107,
+      "independent_val": 0.7633340589806107,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "decision_tree",
+      "metric": "CV ROC-AUC (std)",
+      "platform_val": 0.038720379544621174,
+      "independent_val": 0.038720379544621174,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "decision_tree",
+      "metric": "Train Accuracy",
+      "platform_val": 0.9831460674157303,
+      "independent_val": 0.9831460674157303,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "decision_tree",
+      "metric": "Overfitting Gap (Train - CV)",
+      "platform_val": 0.20776933147561405,
+      "independent_val": 0.20776933147561405,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "decision_tree",
+      "metric": "Overfitting Flag (>0.10)",
+      "platform_val": true,
+      "independent_val": true,
+      "delta": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "random_forest",
+      "metric": "CV Accuracy (mean)",
+      "platform_val": 0.8007091500049246,
+      "independent_val": 0.8007091500049246,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "random_forest",
+      "metric": "CV Accuracy (std)",
+      "platform_val": 0.054240845940225234,
+      "independent_val": 0.054240845940225234,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "random_forest",
+      "metric": "CV F1-Score (mean)",
+      "platform_val": 0.7997139584086159,
+      "independent_val": 0.7997139584086159,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "random_forest",
+      "metric": "CV F1-Score (std)",
+      "platform_val": 0.054870561758991056,
+      "independent_val": 0.054870561758991056,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "random_forest",
+      "metric": "CV ROC-AUC (mean)",
+      "platform_val": 0.8501856073799647,
+      "independent_val": 0.8501856073799647,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "random_forest",
+      "metric": "CV ROC-AUC (std)",
+      "platform_val": 0.03770175997565285,
+      "independent_val": 0.03770175997565285,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "random_forest",
+      "metric": "Train Accuracy",
+      "platform_val": 0.9831460674157303,
+      "independent_val": 0.9831460674157303,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "random_forest",
+      "metric": "Overfitting Gap (Train - CV)",
+      "platform_val": 0.1824369174108057,
+      "independent_val": 0.1824369174108057,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "random_forest",
+      "metric": "Overfitting Flag (>0.10)",
+      "platform_val": true,
+      "independent_val": true,
+      "delta": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "svm",
+      "metric": "CV Accuracy (mean)",
+      "platform_val": 0.8160642174726682,
+      "independent_val": 0.8160642174726682,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "svm",
+      "metric": "CV Accuracy (std)",
+      "platform_val": 0.016836148473148505,
+      "independent_val": 0.016836148473148505,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "svm",
+      "metric": "CV F1-Score (mean)",
+      "platform_val": 0.8125142807898275,
+      "independent_val": 0.8125142807898275,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "svm",
+      "metric": "CV F1-Score (std)",
+      "platform_val": 0.018866482455349453,
+      "independent_val": 0.018866482455349453,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "svm",
+      "metric": "CV ROC-AUC (mean)",
+      "platform_val": 0.8532344869805684,
+      "independent_val": 0.8532344869805684,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "svm",
+      "metric": "CV ROC-AUC (std)",
+      "platform_val": 0.02112903069678772,
+      "independent_val": 0.02112903069678772,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "svm",
+      "metric": "Train Accuracy",
+      "platform_val": 0.8426966292134831,
+      "independent_val": 0.8426966292134831,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "svm",
+      "metric": "Overfitting Gap (Train - CV)",
+      "platform_val": 0.026632411740814876,
+      "independent_val": 0.026632411740814876,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "Titanic (Classification)",
+      "model_name": "svm",
+      "metric": "Overfitting Flag (>0.10)",
+      "platform_val": false,
+      "independent_val": false,
+      "delta": "MATCH",
+      "status": "PASS"
+    }
+  ],
+  "ca_rows": [
+    {
+      "dataset": "California Housing (Regression)",
+      "model_name": "linear_regression",
+      "metric": "CV Neg RMSE (mean)",
+      "platform_val": -0.7205271873526421,
+      "independent_val": -0.7205271873526421,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "California Housing (Regression)",
+      "model_name": "linear_regression",
+      "metric": "CV Neg RMSE (std)",
+      "platform_val": 0.010284620997322627,
+      "independent_val": 0.010284620997322627,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "California Housing (Regression)",
+      "model_name": "linear_regression",
+      "metric": "CV R\u00b2 Score (mean)",
+      "platform_val": 0.6114839952560994,
+      "independent_val": 0.6114839952560994,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "California Housing (Regression)",
+      "model_name": "linear_regression",
+      "metric": "CV R\u00b2 Score (std)",
+      "platform_val": 0.006466940989012881,
+      "independent_val": 0.006466940989012881,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "California Housing (Regression)",
+      "model_name": "linear_regression",
+      "metric": "Train R\u00b2 Score",
+      "platform_val": 0.6125511913966952,
+      "independent_val": 0.6125511913966952,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "California Housing (Regression)",
+      "model_name": "linear_regression",
+      "metric": "Overfitting Gap (Train - CV)",
+      "platform_val": 0.0010671961405958053,
+      "independent_val": 0.0010671961405958053,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "California Housing (Regression)",
+      "model_name": "linear_regression",
+      "metric": "Overfitting Flag (>0.10)",
+      "platform_val": false,
+      "independent_val": false,
+      "delta": "MATCH",
+      "status": "PASS"
+    },
+    {
+      "dataset": "California Housing (Regression)",
+      "model_name": "decision_tree",
+      "metric": "CV Neg RMSE (mean)",
+      "platform_val": -0.7243182067025009,
+      "independent_val": -0.7243182067025009,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "California Housing (Regression)",
+      "model_name": "decision_tree",
+      "metric": "CV Neg RMSE (std)",
+      "platform_val": 0.020021743332698697,
+      "independent_val": 0.020021743332698697,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "California Housing (Regression)",
+      "model_name": "decision_tree",
+      "metric": "CV R\u00b2 Score (mean)",
+      "platform_val": 0.6068836965644069,
+      "independent_val": 0.6068836965644069,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "California Housing (Regression)",
+      "model_name": "decision_tree",
+      "metric": "CV R\u00b2 Score (std)",
+      "platform_val": 0.02447515290498366,
+      "independent_val": 0.02447515290498366,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "California Housing (Regression)",
+      "model_name": "decision_tree",
+      "metric": "Train R\u00b2 Score",
+      "platform_val": 1.0,
+      "independent_val": 1.0,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "California Housing (Regression)",
+      "model_name": "decision_tree",
+      "metric": "Overfitting Gap (Train - CV)",
+      "platform_val": 0.3931163034355931,
+      "independent_val": 0.3931163034355931,
+      "delta": "0.0e+00",
+      "status": "PASS"
+    },
+    {
+      "dataset": "California Housing (Regression)",
+      "model_name": "decision_tree",
+      "metric": "Overfitting Flag (>0.10)",
+      "platform_val": true,
+      "independent_val": true,
+      "delta": "MATCH",
+      "status": "PASS"
+    }
+  ]
+}

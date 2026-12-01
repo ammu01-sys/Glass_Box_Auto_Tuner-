@@ -1,0 +1,270 @@
+{
+  "tuning_summary": [
+    {
+      "model_name": "svm",
+      "baseline_score": 0.816064,
+      "best_score": 0.831528,
+      "improvement": 0.015463,
+      "n_trials_requested": 20,
+      "n_trials_recorded": 20,
+      "best_params": {
+        "C": 5.630216521321282
+      },
+      "trial_history_sample": [
+        {
+          "trial_number": 1,
+          "params": {
+            "C": 2.8058949902953807
+          },
+          "score": 0.827302
+        },
+        {
+          "trial_number": 2,
+          "params": {
+            "C": 3.2600826586329497
+          },
+          "score": 0.827292
+        },
+        {
+          "trial_number": 3,
+          "params": {
+            "C": 3.747060836282267
+          },
+          "score": 0.825884
+        },
+        {
+          "trial_number": 4,
+          "params": {
+            "C": 0.7751939565783198
+          },
+          "score": 0.817483
+        },
+        {
+          "trial_number": 5,
+          "params": {
+            "C": 0.4419279524286678
+          },
+          "score": 0.817473
+        }
+      ]
+    },
+    {
+      "model_name": "random_forest",
+      "baseline_score": 0.800709,
+      "best_score": 0.827342,
+      "improvement": 0.026633,
+      "n_trials_requested": 20,
+      "n_trials_recorded": 20,
+      "best_params": {
+        "n_estimators": 186,
+        "max_depth": 5,
+        "min_samples_split": 8
+      },
+      "trial_history_sample": [
+        {
+          "trial_number": 1,
+          "params": {
+            "n_estimators": 186,
+            "max_depth": 5,
+            "min_samples_split": 8
+          },
+          "score": 0.827342
+        },
+        {
+          "trial_number": 2,
+          "params": {
+            "n_estimators": 156,
+            "max_depth": 18,
+            "min_samples_split": 5
+          },
+          "score": 0.816094
+        },
+        {
+          "trial_number": 3,
+          "params": {
+            "n_estimators": 262,
+            "max_depth": 8,
+            "min_samples_split": 7
+          },
+          "score": 0.821718
+        },
+        {
+          "trial_number": 4,
+          "params": {
+            "n_estimators": 232,
+            "max_depth": 17,
+            "min_samples_split": 8
+          },
+          "score": 0.823146
+        },
+        {
+          "trial_number": 5,
+          "params": {
+            "n_estimators": 174,
+            "max_depth": 15,
+            "min_samples_split": 4
+          },
+          "score": 0.813306
+        }
+      ]
+    }
+  ],
+  "slider_benchmarks": [
+    {
+      "model_name": "random_forest",
+      "params": {
+        "n_estimators": 50,
+        "max_depth": 3,
+        "min_samples_split": 2
+      },
+      "cv_score": 0.8174431202600217,
+      "train_score": 0.824438202247191,
+      "is_overfitting": false,
+      "latency_sec": 0.44809556007385254,
+      "latency_ms": 448.09556007385254,
+      "passed_3s_target": true
+    },
+    {
+      "model_name": "random_forest",
+      "params": {
+        "n_estimators": 100,
+        "max_depth": 6,
+        "min_samples_split": 4
+      },
+      "cv_score": 0.8160740667782921,
+      "train_score": 0.8665730337078652,
+      "is_overfitting": false,
+      "latency_sec": 0.8498311042785645,
+      "latency_ms": 849.8311042785645,
+      "passed_3s_target": true
+    },
+    {
+      "model_name": "random_forest",
+      "params": {
+        "n_estimators": 150,
+        "max_depth": 10,
+        "min_samples_split": 5
+      },
+      "cv_score": 0.818881118881119,
+      "train_score": 0.9171348314606742,
+      "is_overfitting": false,
+      "latency_sec": 1.3495559692382812,
+      "latency_ms": 1349.5559692382812,
+      "passed_3s_target": true
+    },
+    {
+      "model_name": "random_forest",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 15,
+        "min_samples_split": 8
+      },
+      "cv_score": 0.8259529203191175,
+      "train_score": 0.9157303370786517,
+      "is_overfitting": false,
+      "latency_sec": 1.7353014945983887,
+      "latency_ms": 1735.3014945983887,
+      "passed_3s_target": true
+    },
+    {
+      "model_name": "logistic_regression",
+      "params": {
+        "C": 0.05,
+        "max_iter": 200
+      },
+      "cv_score": 0.8104599625726386,
+      "train_score": 0.8103932584269663,
+      "is_overfitting": false,
+      "latency_sec": 0.11639595031738281,
+      "latency_ms": 116.39595031738281,
+      "passed_3s_target": true
+    },
+    {
+      "model_name": "logistic_regression",
+      "params": {
+        "C": 0.5,
+        "max_iter": 500
+      },
+      "cv_score": 0.796405003447257,
+      "train_score": 0.8075842696629213,
+      "is_overfitting": false,
+      "latency_sec": 0.10781550407409668,
+      "latency_ms": 107.81550407409668,
+      "passed_3s_target": true
+    },
+    {
+      "model_name": "logistic_regression",
+      "params": {
+        "C": 2.0,
+        "max_iter": 800
+      },
+      "cv_score": 0.796405003447257,
+      "train_score": 0.8075842696629213,
+      "is_overfitting": false,
+      "latency_sec": 0.10863733291625977,
+      "latency_ms": 108.63733291625977,
+      "passed_3s_target": true
+    },
+    {
+      "model_name": "logistic_regression",
+      "params": {
+        "C": 10.0,
+        "max_iter": 1000
+      },
+      "cv_score": 0.7935881020388063,
+      "train_score": 0.8075842696629213,
+      "is_overfitting": false,
+      "latency_sec": 0.11112284660339355,
+      "latency_ms": 111.12284660339355,
+      "passed_3s_target": true
+    },
+    {
+      "model_name": "decision_tree",
+      "params": {
+        "max_depth": 3,
+        "min_samples_split": 2
+      },
+      "cv_score": 0.8076627597754358,
+      "train_score": 0.8328651685393258,
+      "is_overfitting": false,
+      "latency_sec": 0.09197378158569336,
+      "latency_ms": 91.97378158569336,
+      "passed_3s_target": true
+    },
+    {
+      "model_name": "decision_tree",
+      "params": {
+        "max_depth": 12,
+        "min_samples_split": 6
+      },
+      "cv_score": 0.7838372894710922,
+      "train_score": 0.9283707865168539,
+      "is_overfitting": true,
+      "latency_sec": 0.1017599105834961,
+      "latency_ms": 101.7599105834961,
+      "passed_3s_target": true
+    }
+  ],
+  "latency_stats": {
+    "min_ms": 91.97378158569336,
+    "avg_ms": 502.0489454269409,
+    "max_ms": 1735.3014945983887,
+    "target_met_3s": true
+  },
+  "ca_housing_tuning": {
+    "baseline_r2": 0.606884,
+    "tuned_r2": 0.701658,
+    "best_params": {
+      "max_depth": 9,
+      "min_samples_split": 8
+    },
+    "n_trials": 10,
+    "trial_count": 10
+  },
+  "loss_landscape_audit": {
+    "is_placeholder": true,
+    "has_r3f_mesh": false,
+    "is_integrated_in_dashboard": false,
+    "is_hardcoded_or_simulated": "Neither hardcoded nor simulated: component is an unintegrated 22-line UI stub with static text; actual trial history is rendered in the 2D Line Chart."
+  }
+}

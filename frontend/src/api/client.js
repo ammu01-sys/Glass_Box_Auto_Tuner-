@@ -103,6 +103,24 @@ export async function quickTune(datasetId, targetCol, modelName, params) {
   }
 }
 
+export async function getLossLandscape(datasetId, targetCol, modelName, paramX = null, paramY = null, fixedParams = null, optunaTrials = null) {
+  try {
+    const payload = {
+      dataset_id: datasetId,
+      target_col: targetCol,
+      model_name: modelName
+    }
+    if (paramX) payload.param_x = paramX
+    if (paramY) payload.param_y = paramY
+    if (fixedParams) payload.fixed_params = fixedParams
+    if (optunaTrials) payload.optuna_trials = optunaTrials
+    const r = await api.post('/api/tune/loss-landscape', payload)
+    return r.data
+  } catch (e) {
+    return { status: 'error', message: e.message }
+  }
+}
+
 export async function getExplanation(datasetId, targetCol, instanceIdx = 0) {
   try {
     const r = await api.get(`/api/explain/${datasetId}`, {

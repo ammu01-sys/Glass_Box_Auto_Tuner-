@@ -46,6 +46,7 @@ function Leaderboard({
   const [loading, setLoading] = useState(!leaderboard || leaderboard.length === 0)
   const [error, setError] = useState(null)
   const [trainingLog, setTrainingLog] = useState([])
+  const [failedModels, setFailedModels] = useState([])
 
   const isClassification = taskType !== 'regression'
 
@@ -57,14 +58,22 @@ function Leaderboard({
         setTrainingLog(['Ingesting preprocessed feature matrix...', 'Executing 5-Fold Stratified Cross-Validation...'])
 
         const res = await trainModels(datasetId, targetCol)
-        if (res && res.status === 'ok' && res.leaderboard) {
-          setLeaderboard(res.leaderboard)
-          if (res.best_model) {
-            setBestModel(res.best_model)
-          } else if (res.leaderboard.length > 0) {
-            setBestModel(res.leaderboard[0].model_name)
+        if (res && res.status === 'ok') {
+          if (res.leaderboard && res.leaderboard.length > 0) {
+            setLeaderboard(res.leaderboard)
+            if (res.best_model) {
+              setBestModel(res.best_model)
+            } else {
+              setBestModel(res.leaderboard[0].model_name)
+            }
+          }
+          if (res.failed_models) {
+            setFailedModels(res.failed_models)
           }
         } else {
+          if (res && res.failed_models) {
+            setFailedModels(res.failed_models)
+          }
           setError(res?.message || res?.detail || 'Failed to train baseline models')
         }
         setLoading(false)
@@ -113,7 +122,15 @@ function Leaderboard({
     )
   }
 
-  if (error || !leaderboard || leaderboard.length === 0) {
+  const successfulModels = (leaderboard || []).filter(
+    (m) => m.status !== 'failed' && (m.cv_accuracy != null || m.cv_r2 != null)
+  )
+  const failedList = [
+    ...failedModels,
+    ...(leaderboard || []).filter((m) => m.status === 'failed')
+  ].filter((m, idx, arr) => arr.findIndex((x) => x.model_name === m.model_name) === idx)
+
+  if (error || !leaderboard || successfulModels.length === 0) {
     return (
       <div
         style={{
@@ -130,19 +147,41 @@ function Leaderboard({
           Model Training Error
         </h3>
         <p style={{ color: '#fca5a5', fontSize: '14px', marginBottom: '20px' }}>
-          {error || 'No leaderboard results available. Please ensure data preprocessing has been run.'}
+          {error || (failedList.length > 0 ? 'All candidate models failed during training.' : 'No leaderboard results available. Please ensure data preprocessing has been run.')}
         </p>
+
+        {failedList.length > 0 && (
+          <div style={{ maxWidth: '600px', margin: '0 auto 24px', textAlign: 'left', background: '#0f172a', borderRadius: '8px', padding: '16px', border: '1px solid #334155' }}>
+            <div style={{ fontSize: '12px', fontWeight: 700, color: '#f87171', marginBottom: '8px', textTransform: 'uppercase' }}>
+              Candidate Model Failures ({failedList.length}):
+            </div>
+            {failedList.map(f => (
+              <div key={f.model_name} style={{ fontSize: '12px', color: '#cbd5e1', marginBottom: '6px' }}>
+                <strong style={{ color: '#f87171' }}>{formatModelName(f.model_name)}:</strong> {f.error || 'Execution failed'}
+              </div>
+            ))}
+          </div>
+        )}
+
         <button
           onClick={async () => {
             if (datasetId) {
               setLoading(true)
               setError(null)
               const res = await trainModels(datasetId, targetCol)
-              if (res && res.status === 'ok' && res.leaderboard) {
-                setLeaderboard(res.leaderboard)
-                setBestModel(res.best_model || res.leaderboard[0].model_name)
+              if (res && res.status === 'ok') {
+                if (res.leaderboard && res.leaderboard.length > 0) {
+                  setLeaderboard(res.leaderboard)
+                  setBestModel(res.best_model || res.leaderboard[0].model_name)
+                }
+                if (res.failed_models) {
+                  setFailedModels(res.failed_models)
+                }
               } else {
-                setError(res?.message || 'Failed to train baseline models')
+                if (res && res.failed_models) {
+                  setFailedModels(res.failed_models)
+                }
+                setError(res?.message || res?.detail || 'Failed to train baseline models')
               }
               setLoading(false)
             }
@@ -163,15 +202,15 @@ function Leaderboard({
     )
   }
 
-  const winner = leaderboard.find((m) => m.is_best) || leaderboard[0]
+  const winner = successfulModels.find((m) => m.is_best) || successfulModels[0]
   const primaryMetricName = isClassification ? 'CV Accuracy' : 'CV R² Score'
 
   // Prepare chart comparison
-  const chartLabels = leaderboard.map((m) => formatModelName(m.model_name))
-  const chartScores = leaderboard.map((m) =>
+  const chartLabels = successfulModels.map((m) => formatModelName(m.model_name))
+  const chartScores = successfulModels.map((m) =>
     isClassification ? (m.cv_accuracy * 100).toFixed(1) : (m.cv_r2 * 100).toFixed(1)
   )
-  const chartColors = leaderboard.map((m) =>
+  const chartColors = successfulModels.map((m) =>
     m.model_name === winner.model_name ? 'rgba(16, 185, 129, 0.85)' : 'rgba(59, 130, 246, 0.75)'
   )
 
@@ -182,7 +221,7 @@ function Leaderboard({
         label: `${primaryMetricName} (%)`,
         data: chartScores,
         backgroundColor: chartColors,
-        borderColor: leaderboard.map((m) =>
+        borderColor: successfulModels.map((m) =>
           m.model_name === winner.model_name ? '#10b981' : '#3b82f6'
         ),
         borderWidth: 1,
@@ -393,7 +432,7 @@ function Leaderboard({
               </tr>
             </thead>
             <tbody>
-              {leaderboard.map((m) => {
+              {successfulModels.map((m) => {
                 const isWinner = m.is_best || m.model_name === winner.model_name
                 const trainScoreVal = (m.train_score * 100).toFixed(1)
                 const cvScoreVal = isClassification
@@ -527,6 +566,72 @@ function Leaderboard({
           </table>
         </div>
       </div>
+
+      {/* 2.5. FAULT-ISOLATED FAILED CANDIDATE MODELS */}
+      {failedList.length > 0 && (
+        <div
+          style={{
+            background: 'rgba(239, 68, 68, 0.05)',
+            borderRadius: '16px',
+            border: '1px solid rgba(239, 68, 68, 0.3)',
+            padding: '24px',
+            boxShadow: '0 4px 20px rgba(239, 68, 68, 0.05)'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
+            <div>
+              <h3 style={{ fontSize: '16px', fontWeight: 700, color: '#f87171', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span>⚠</span> Failed Candidate Models ({failedList.length})
+              </h3>
+              <p style={{ fontSize: '13px', color: '#94a3b8', margin: '4px 0 0' }}>
+                The training pipeline isolated these model failures, allowing remaining candidate models to complete successfully without interruption.
+              </p>
+            </div>
+            <span style={{ fontSize: '11px', background: 'rgba(239, 68, 68, 0.15)', color: '#ef4444', padding: '4px 10px', borderRadius: '12px', fontWeight: 700 }}>
+              Fault Isolated
+            </span>
+          </div>
+
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '13px' }}>
+              <thead>
+                <tr style={{ borderBottom: '1px solid rgba(239, 68, 68, 0.2)', color: '#94a3b8' }}>
+                  <th style={{ padding: '10px 14px' }}>Model Architecture</th>
+                  <th style={{ padding: '10px 14px' }}>Execution Status</th>
+                  <th style={{ padding: '10px 14px' }}>Failure Reason / Traceback</th>
+                </tr>
+              </thead>
+              <tbody>
+                {failedList.map((m) => (
+                  <tr key={m.model_name} style={{ borderBottom: '1px solid rgba(51, 65, 85, 0.3)' }}>
+                    <td style={{ padding: '12px 14px', fontWeight: 600, color: '#f8fafc' }}>
+                      {formatModelName(m.model_name)}
+                    </td>
+                    <td style={{ padding: '12px 14px' }}>
+                      <span style={{
+                        background: 'rgba(239, 68, 68, 0.2)',
+                        color: '#ef4444',
+                        padding: '3px 8px',
+                        borderRadius: '6px',
+                        fontSize: '11px',
+                        fontWeight: 700,
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '4px'
+                      }}>
+                        FAILED
+                      </span>
+                    </td>
+                    <td style={{ padding: '12px 14px', color: '#fca5a5', fontFamily: 'monospace', fontSize: '12px' }}>
+                      {m.error || 'Execution encountered an unexpected exception'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
 
       {/* 3. VISUAL COMPARISON CHART */}
       <div

@@ -1,0 +1,256 @@
+{
+  "titanic_decision_tree": {
+    "total_evaluations": 30,
+    "param_x": "max_depth",
+    "param_y": "min_samples_split",
+    "x_values": [
+      2,
+      4,
+      6,
+      8,
+      12,
+      16
+    ],
+    "y_values": [
+      2,
+      4,
+      6,
+      8,
+      10
+    ],
+    "min_score": 0.781001,
+    "max_score": 0.824564,
+    "best_point": {
+      "x": 8,
+      "y": 4,
+      "score": 0.824564,
+      "params": {
+        "max_depth": 8,
+        "min_samples_split": 4,
+        "random_state": 42
+      }
+    },
+    "surface_matrix": [
+      [
+        0.794997,
+        0.794997,
+        0.794997,
+        0.794997,
+        0.794997
+      ],
+      [
+        0.817483,
+        0.818891,
+        0.818891,
+        0.818891,
+        0.818891
+      ],
+      [
+        0.81049,
+        0.814705,
+        0.810509,
+        0.810509,
+        0.813326
+      ],
+      [
+        0.81893,
+        0.824564,
+        0.811918,
+        0.814735,
+        0.81895
+      ],
+      [
+        0.788053,
+        0.792249,
+        0.783837,
+        0.796494,
+        0.811947
+      ],
+      [
+        0.788033,
+        0.788013,
+        0.781001,
+        0.79086,
+        0.80912
+      ]
+    ],
+    "independent_comparisons": [
+      {
+        "point_index": [
+          0,
+          0
+        ],
+        "max_depth": 2,
+        "min_samples_split": 2,
+        "api_score": 0.794997,
+        "recalc_score": 0.794997,
+        "difference": 0.0,
+        "match": true
+      },
+      {
+        "point_index": [
+          2,
+          3
+        ],
+        "max_depth": 6,
+        "min_samples_split": 8,
+        "api_score": 0.810509,
+        "recalc_score": 0.810509,
+        "difference": 0.0,
+        "match": true
+      },
+      {
+        "point_index": [
+          3,
+          1
+        ],
+        "max_depth": 8,
+        "min_samples_split": 4,
+        "api_score": 0.824564,
+        "recalc_score": 0.824564,
+        "difference": 0.0,
+        "match": true
+      },
+      {
+        "point_index": [
+          5,
+          4
+        ],
+        "max_depth": 16,
+        "min_samples_split": 10,
+        "api_score": 0.80912,
+        "recalc_score": 0.80912,
+        "difference": 0.0,
+        "match": true
+      }
+    ]
+  },
+  "titanic_logistic_regression": {
+    "total_evaluations": 30,
+    "param_x": "C",
+    "param_y": "max_iter",
+    "min_score": 0.766936,
+    "max_score": 0.802039,
+    "best_point": {
+      "x": 0.1,
+      "y": 100,
+      "score": 0.802039,
+      "params": {
+        "C": 0.1,
+        "max_iter": 100,
+        "random_state": 42
+      }
+    }
+  },
+  "california_housing_decision_tree": {
+    "total_evaluations": 25,
+    "param_x": "max_depth",
+    "param_y": "min_samples_split",
+    "x_values": [
+      3,
+      6,
+      9,
+      12,
+      16
+    ],
+    "y_values": [
+      2,
+      4,
+      8,
+      12,
+      16
+    ],
+    "min_score": 0.526238,
+    "max_score": 0.70424,
+    "best_point": {
+      "x": 9,
+      "y": 16,
+      "score": 0.70424,
+      "params": {
+        "max_depth": 9,
+        "min_samples_split": 16,
+        "random_state": 42
+      }
+    },
+    "surface_matrix": [
+      [
+        0.526238,
+        0.526238,
+        0.526238,
+        0.526238,
+        0.526238
+      ],
+      [
+        0.656937,
+        0.657184,
+        0.656966,
+        0.656683,
+        0.656683
+      ],
+      [
+        0.700018,
+        0.698947,
+        0.701658,
+        0.703758,
+        0.70424
+      ],
+      [
+        0.671019,
+        0.673354,
+        0.685209,
+        0.688712,
+        0.693471
+      ],
+      [
+        0.616841,
+        0.630795,
+        0.653464,
+        0.666863,
+        0.677089
+      ]
+    ],
+    "independent_comparisons": [
+      {
+        "point_index": [
+          0,
+          0
+        ],
+        "max_depth": 3,
+        "min_samples_split": 2,
+        "api_score": 0.526238,
+        "recalc_score": 0.526238,
+        "difference": 0.0,
+        "match": true
+      },
+      {
+        "point_index": [
+          2,
+          2
+        ],
+        "max_depth": 9,
+        "min_samples_split": 8,
+        "api_score": 0.701658,
+        "recalc_score": 0.701658,
+        "difference": 0.0,
+        "match": true
+      },
+      {
+        "point_index": [
+          4,
+          4
+        ],
+        "max_depth": 16,
+        "min_samples_split": 16,
+        "api_score": 0.677089,
+        "recalc_score": 0.677089,
+        "difference": 0.0,
+        "match": true
+      }
+    ]
+  },
+  "cache_performance": {
+    "total_evaluations": 30,
+    "cache_hits": 30,
+    "retrieval_ms": 0.0
+  }
+}

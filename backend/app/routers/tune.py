@@ -1,5 +1,6 @@
 import json
 import uuid
+from typing import Optional, List, Dict, Any
 import pandas as pd
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
@@ -7,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.db.init_db import get_db
 from app.db.models import DatasetModel, ExperimentModel
-from app.services.auto_tuner import tune_top_models, quick_evaluate_model
+from app.services.auto_tuner import tune_top_models, quick_evaluate_model, evaluate_loss_landscape
 from app.services.model_trainer import save_model
 from app.services.preprocessing import split_data
 
@@ -25,6 +26,18 @@ class QuickTuneRequest(BaseModel):
     target_col: str
     model_name: str
     params: dict
+
+
+class LossLandscapeRequest(BaseModel):
+    dataset_id: str
+    target_col: str
+    model_name: str
+    param_x: Optional[str] = None
+    param_y: Optional[str] = None
+    x_values: Optional[List[Any]] = None
+    y_values: Optional[List[Any]] = None
+    fixed_params: Optional[Dict[str, Any]] = None
+    optuna_trials: Optional[List[Dict[str, Any]]] = None
 
 
 @router.post("/tune")
@@ -130,4 +143,35 @@ def quick_tune(req: QuickTuneRequest, db: Session = Depends(get_db)):
         "model_name": req.model_name,
         "params": req.params,
         **evaluation
+    }
+
+
+@router.post("/tune/loss-landscape")
+@router.post("/loss-landscape")
+def loss_landscape(req: LossLandscapeRequest, db: Session = Depends(get_db)):
+    dataset = db.query(DatasetModel).filter(DatasetModel.id == req.dataset_id).first()
+    if not dataset or not dataset.cleaned_path:
+        raise HTTPException(status_code=404, detail="Cleaned dataset not found")
+
+    df = pd.read_csv(dataset.cleaned_path)
+    split = split_data(df, req.target_col, dataset.task_type)
+
+    landscape = evaluate_loss_landscape(
+        model_name=req.model_name,
+        X_train=split["X_train"],
+        y_train=split["y_train"],
+        task_type=dataset.task_type,
+        dataset_id=req.dataset_id,
+        param_x=req.param_x,
+        param_y=req.param_y,
+        x_values=req.x_values,
+        y_values=req.y_values,
+        fixed_params=req.fixed_params,
+        optuna_trials=req.optuna_trials,
+    )
+
+    return {
+        "dataset_id": req.dataset_id,
+        "target_col": req.target_col,
+        **landscape
     }

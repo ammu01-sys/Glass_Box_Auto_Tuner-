@@ -60,10 +60,15 @@ def test_split_data_sizes():
     files = glob.glob(os.path.join(cleaned_dir, "*_cleaned.csv"))
     assert len(files) > 0, f"No cleaned CSV files found in {cleaned_dir}."
     
-    df = pd.read_csv(files[0])
+    # Pick titanic cleaned file if available, otherwise check column
+    titanic_files = [f for f in files if "titanic" in f.lower()]
+    chosen_file = titanic_files[0] if titanic_files else files[0]
+    df = pd.read_csv(chosen_file)
     total_rows = len(df)
     
-    split_res = split_data(df, "Survived", "classification")
+    target_col = "Survived" if "Survived" in df.columns else df.columns[-1]
+    task_type = "classification" if target_col == "Survived" else "regression"
+    split_res = split_data(df, target_col, task_type)
     X_train = split_res["X_train"]
     X_test = split_res["X_test"]
     

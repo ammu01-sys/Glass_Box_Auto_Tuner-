@@ -62,7 +62,7 @@ async def test_eda_flow():
         # Check summary
         assert "summary" in eda_json
         assert "shape" in eda_json["summary"]
-        assert eda_json["summary"]["shape"]["columns"] == 9
+        assert eda_json["summary"]["shape"]["columns"] == 8
         assert "numeric_summary" in eda_json["summary"]
         assert "Age" in eda_json["summary"]["numeric_summary"]
         assert "mean" in eda_json["summary"]["numeric_summary"]["Age"]
@@ -79,8 +79,8 @@ async def test_eda_flow():
         assert "Age" in eda_json["distributions"]
         assert eda_json["distributions"]["Age"]["type"] == "numeric"
         assert "counts" in eda_json["distributions"]["Age"]
-        assert "Sex_male" in eda_json["distributions"]
-        assert eda_json["distributions"]["Sex_male"]["type"] == "binary"
+        assert "Sex" in eda_json["distributions"]
+        assert eda_json["distributions"]["Sex"]["type"] in ("categorical", "binary")
         
         # Check target analysis
         assert "target_analysis" in eda_json

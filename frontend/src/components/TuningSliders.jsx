@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import { tuneModels, quickTune } from '../api/client'
+import LossLandscape3D from './LossLandscape3D'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -55,7 +56,12 @@ const SLIDER_CONFIGS = {
     { name: 'min_samples_split', label: 'Min Samples Split', min: 2, max: 10, step: 1, isFloat: false }
   ],
   svm: [
-    { name: 'C', label: 'Penalty Parameter (C)', min: 0.01, max: 10.0, step: 0.05, isFloat: true }
+    { name: 'C', label: 'Penalty Parameter (C)', min: 0.01, max: 10.0, step: 0.05, isFloat: true },
+    { name: 'gamma', label: 'Kernel Coefficient (gamma)', min: 0.001, max: 1.0, step: 0.01, isFloat: true }
+  ],
+  decision_tree_regressor: [
+    { name: 'max_depth', label: 'Max Tree Depth', min: 1, max: 20, step: 1, isFloat: false },
+    { name: 'min_samples_split', label: 'Min Samples Split', min: 2, max: 10, step: 1, isFloat: false }
   ]
 }
 
@@ -82,7 +88,7 @@ function TuningSliders({
       if (!tuningResults && datasetId) {
         setLoading(true)
         setError(null)
-        const res = await tuneModels(datasetId, targetCol, 20)
+        const res = await tuneModels(datasetId, targetCol, 10)
         if (res && res.status === 'ok' && res.tuning_results) {
           setTuningResults(res)
           const primaryTuned = res.tuning_results[0]
@@ -585,7 +591,17 @@ function TuningSliders({
         </div>
       </div>
 
-      {/* 3. OPTUNA TRIAL OPTIMIZATION HISTORY PLOT */}
+      {/* 3. 3D HYPERPARAMETER LOSS & PERFORMANCE LANDSCAPE */}
+      <LossLandscape3D
+        datasetId={datasetId}
+        targetCol={targetCol}
+        activeModel={activeModel}
+        tuningResults={tuningResults}
+        sliderParams={sliderParams}
+        liveEvaluation={liveEvaluation}
+      />
+
+      {/* 4. OPTUNA TRIAL OPTIMIZATION HISTORY PLOT */}
       <div
         style={{
           background: '#1e293b',

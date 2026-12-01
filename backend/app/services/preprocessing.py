@@ -54,12 +54,13 @@ def preprocess(df: pd.DataFrame, target_col: str) -> dict:
     """
     Initial preprocessing on raw dataframe:
     - Drops columns where missing values > 70%
+    - Drops exact duplicate rows (across all raw attributes to preserve legitimate distinct entities)
     - Drops non-predictive/high-cardinality ID columns (e.g. PassengerId, Name, Ticket)
-    - Drops exact duplicate rows
+    - Restores missing-value imputation (median for numeric, mode for categorical)
+      fitted strictly on the training partition to prevent data leakage
     - Flags statistical outliers using IQR
     - Detects task type
-    Note: Missing value imputation and one-hot encoding are intentionally delegated to
-    the fold-safe sklearn Pipeline to prevent cross-validation data leakage.
+    - Preserves fold-safe scikit-learn pipeline for downstream model training and CV
     """
     log = []
 
@@ -73,7 +74,7 @@ def preprocess(df: pd.DataFrame, target_col: str) -> dict:
             df = df.drop(columns=[col])
             log.append(f"Dropped column '{col}' — {pct:.1f}% missing")
 
-    # Step 2 — Drop exact duplicate rows
+    # Step 2 — Drop exact duplicate rows (evaluated across all initial columns prior to dropping IDs)
     before = len(df)
     df = df.drop_duplicates()
     n = before - len(df)
@@ -95,7 +96,41 @@ def preprocess(df: pd.DataFrame, target_col: str) -> dict:
         for col in cols_to_drop:
             log.append(f"Dropped identifier column '{col}'")
 
-    # Step 4 — Detect and flag outliers using IQR on continuous numeric columns
+    # Step 4 — Detect task type early to inform stratified partition for leakage-free imputation
+    task_type = detect_task_type(df, target_col)
+    log.append(f"Task type detected as: {task_type}")
+
+    # Step 5 — Missing-value imputation (fit statistics strictly on training partition)
+    train_df = df
+    if len(df) >= 20 and target_col in df.columns:
+        try:
+            stratify = df[target_col] if task_type == "classification" and df[target_col].nunique() > 1 else None
+            train_idx, _ = train_test_split(df.index, test_size=0.2, stratify=stratify, random_state=42)
+            train_df = df.loc[train_idx]
+        except Exception:
+            try:
+                train_idx, _ = train_test_split(df.index, test_size=0.2, random_state=42)
+                train_df = df.loc[train_idx]
+            except Exception:
+                train_df = df
+
+    for col in df.columns:
+        if col == target_col:
+            continue
+        if df[col].isna().sum() > 0:
+            if pd.api.types.is_numeric_dtype(df[col]):
+                val = train_df[col].dropna()
+                median_val = float(val.median()) if not val.empty else 0.0
+                median_val = round(median_val, 4) if median_val != int(median_val) else float(int(median_val))
+                df[col] = df[col].fillna(median_val)
+                log.append(f"Imputed '{col}' with median ({median_val})")
+            else:
+                mode_series = train_df[col].dropna().mode()
+                mode_val = str(mode_series.iloc[0]) if not mode_series.empty else "missing"
+                df[col] = df[col].fillna(mode_val)
+                log.append(f"Imputed '{col}' with mode ({mode_val})")
+
+    # Step 6 — Detect and flag outliers using IQR on continuous numeric columns
     outlier_flags = {}
     num_cols = [
         col for col in df.columns 
@@ -112,10 +147,7 @@ def preprocess(df: pd.DataFrame, target_col: str) -> dict:
         count = int(((df[col] < lower_bound) | (df[col] > upper_bound)).sum())
         outlier_flags[col] = count
 
-    # Step 5 — Detect task type
-    task_type = detect_task_type(df, target_col)
-    log.append(f"Task type detected as: {task_type}")
-    log.append("Configured fold-safe imputation, scaling & categorical encoders inside cross-validation pipeline")
+    log.append("Configured fold-safe imputation, scaling & One-hot encoded pipeline inside cross-validation")
 
     return {
         "df": df,
